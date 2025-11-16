@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miguel Alcocer - ML Researcher</title>
+    <title>Miguel - ML Researcher</title>
     <style>
         * {
             margin: 0;
@@ -141,7 +141,7 @@
             z-index: 1;
         }
 
-        /* Hero Section with Photo */
+        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -280,13 +280,10 @@
             border-color: var(--accent);
         }
 
-        /* Hero Visual with Photo */
+        /* Hero Visual */
         .hero-visual {
             position: relative;
             animation: slideInRight 0.8s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
         @keyframes slideInRight {
@@ -300,66 +297,50 @@
             }
         }
 
-        .profile-photo-container {
-            position: relative;
-            width: 380px;
-            height: 380px;
-            margin: 0 auto;
-        }
-
-        .profile-photo {
-            width: 100%;
-            height: 100%;
-            border-radius: 20px;
-            object-fit: cover;
-            object-position: center top;
-            border: 2px solid var(--border);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .photo-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 20px;
-            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);
-            pointer-events: none;
-        }
-
-        .floating-code {
-            position: absolute;
-            background: rgba(20, 25, 46, 0.9);
+        .code-window {
+            background: rgba(20, 25, 46, 0.8);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
             backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-header {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #FF5F57; }
+        .dot-yellow { background: #FFBD2E; }
+        .dot-green { background: #28CA42; }
+
+        .code-content {
+            padding: 1.5rem;
             font-family: 'Courier New', monospace;
-            font-size: 0.85rem;
-            animation: floatCode 6s ease-in-out infinite;
+            font-size: 0.9rem;
+            line-height: 1.6;
         }
 
-        @keyframes floatCode {
-            0%, 100% { transform: translateY(0) translateX(0); }
-            50% { transform: translateY(-10px) translateX(5px); }
-        }
-
-        .floating-code-1 {
-            top: -20px;
-            right: -60px;
-            animation-delay: 0s;
-        }
-
-        .floating-code-2 {
-            bottom: -20px;
-            left: -60px;
-            animation-delay: 2s;
+        .code-line {
+            margin-bottom: 0.5rem;
         }
 
         .code-keyword { color: #FF79C6; }
         .code-string { color: #F1FA8C; }
+        .code-comment { color: #6272A4; }
         .code-function { color: #50FA7B; }
+        .code-number { color: #BD93F9; }
 
         /* Section Styles */
         section {
@@ -487,7 +468,7 @@
             color: var(--accent);
         }
 
-        /* Projects with Images */
+        /* Projects */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -516,19 +497,6 @@
             justify-content: center;
             position: relative;
             overflow: hidden;
-        }
-
-        .project-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.8;
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover .project-image img {
-            opacity: 1;
-            transform: scale(1.05);
         }
 
         .project-icon {
@@ -695,7 +663,6 @@
             justify-content: center;
             gap: 2rem;
             margin-top: 2rem;
-            flex-wrap: wrap;
         }
 
         .contact-link {
@@ -745,15 +712,6 @@
             .skills-container {
                 grid-template-columns: 1fr;
             }
-
-            .profile-photo-container {
-                width: 300px;
-                height: 300px;
-            }
-
-            .floating-code {
-                display: none;
-            }
         }
 
         /* Scroll animations */
@@ -767,22 +725,6 @@
             opacity: 1;
             transform: translateY(0);
         }
-
-        /* Mobile menu button */
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        @media (max-width: 968px) {
-            .mobile-menu-btn {
-                display: block;
-            }
-        }
     </style>
 </head>
 <body>
@@ -792,7 +734,7 @@
     <!-- Navigation -->
     <nav id="navbar">
         <div class="nav-container">
-            <div class="logo">MA.</div>
+            <div class="logo">M.</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#publications">Publications</a></li>
@@ -801,7 +743,6 @@
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button class="mobile-menu-btn">☰</button>
         </div>
     </nav>
 
@@ -811,7 +752,7 @@
             <div class="hero-content">
                 <div class="hero-text">
                     <span class="hero-badge">🚀 NeurIPS 2025 Workshop Presenter</span>
-                    <h1>Hi, I'm <span class="gradient-text">Miguel Alcocer</span></h1>
+                    <h1>Hi, I'm <span class="gradient-text">Miguel</span></h1>
                     <p class="hero-description">
                         4th-year Data Science & Engineering student at URJC Madrid, passionate about Graph Neural Networks, 
                         Reinforcement Learning, and pushing the boundaries of AI research.
@@ -831,8 +772,8 @@
                         </div>
                     </div>
                     <div class="hero-buttons">
-                        <a href="https://openreview.net/pdf?id=z2xOnsjt7n" class="btn btn-primary" target="_blank">
-                            <span>Read My Paper</span>
+                        <a href="#publications" class="btn btn-primary">
+                            <span>View Research</span>
                             <span>→</span>
                         </a>
                         <a href="#contact" class="btn btn-secondary">
@@ -841,15 +782,40 @@
                     </div>
                 </div>
                 <div class="hero-visual">
-                    <div class="profile-photo-container">
-                        <img src="data:image/jpeg;base64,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" 
-                             alt="Miguel Alcocer" class="profile-photo">
-                        <div class="photo-overlay"></div>
-                        <div class="floating-code floating-code-1">
-                            <span class="code-keyword">class</span> <span class="code-function">BellNet</span>()
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dot dot-red"></div>
+                            <div class="code-dot dot-yellow"></div>
+                            <div class="code-dot dot-green"></div>
                         </div>
-                        <div class="floating-code floating-code-2">
-                            <span class="code-string">"NeurIPS 2025"</span>
+                        <div class="code-content">
+                            <div class="code-line">
+                                <span class="code-keyword">import</span> torch
+                            </div>
+                            <div class="code-line">
+                                <span class="code-keyword">from</span> graph_nets <span class="code-keyword">import</span> BellNet
+                            </div>
+                            <div class="code-line">
+                                <span class="code-comment"># Unrolled Policy Iteration</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="code-keyword">class</span> <span class="code-function">UnrolledPI</span>(torch.nn.Module):
+                            </div>
+                            <div class="code-line">
+                                &nbsp;&nbsp;<span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, layers=<span class="code-number">10</span>):
+                            </div>
+                            <div class="code-line">
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.bell = BellNet(layers)
+                            </div>
+                            <div class="code-line">
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.optimizer = <span class="code-string">"Adam"</span>
+                            </div>
+                            <div class="code-line">
+                                &nbsp;&nbsp;&nbsp;&nbsp;self.research = <span class="code-string">"NeurIPS 2025"</span>
+                            </div>
+                            <div class="code-line">
+                                <span class="code-comment"># Building the future of RL</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -872,27 +838,26 @@
                     <span class="publication-venue">NeurIPS 2025 Workshop</span>
                     <h3 class="publication-title">Unrolled Policy Iteration Via Graph Filters</h3>
                     <p class="publication-authors">
-                        <strong>Miguel Alcocer Pérez</strong>, Antonio García Marqués, et al.
+                        <strong>Miguel [Your Last Name]</strong>, Antonio García Marqués, et al.
                     </p>
                     <p class="publication-description">
-                        Dynamic programming (DP) is a cornerstone for solving Markov decision processes (MDPs). 
-                        We propose BellNet, a parametric model that unrolls and truncates policy iterations, 
-                        trained to minimize the Bellman error. By interpreting the MDP transition matrix as a 
-                        weighted directed graph, we leverage graph signal processing for a concise and transferable 
-                        representation of policy and value iteration with explicit control of inference complexity.
+                        We present a novel approach to policy iteration using graph neural networks, 
+                        demonstrating significant improvements in convergence speed and stability. 
+                        Our method unrolls the policy iteration algorithm and leverages graph filters 
+                        for more efficient value function approximation in structured MDPs.
                     </p>
                     <div class="publication-links">
-                        <a href="https://openreview.net/forum?id=z2xOnsjt7n" class="publication-link" target="_blank">
+                        <a href="#" class="publication-link">
                             <span>📄</span>
-                            <span>OpenReview</span>
+                            <span>Paper</span>
                         </a>
-                        <a href="https://openreview.net/pdf?id=z2xOnsjt7n" class="publication-link" target="_blank">
-                            <span>📑</span>
-                            <span>PDF</span>
+                        <a href="#" class="publication-link">
+                            <span>💻</span>
+                            <span>Code</span>
                         </a>
                         <a href="#" class="publication-link">
                             <span>🎯</span>
-                            <span>Poster (Coming Soon)</span>
+                            <span>Poster</span>
                         </a>
                     </div>
                 </div>
@@ -926,17 +891,20 @@
                         <p class="project-description">
                             Advanced audio classification system using Convolutional Neural Networks 
                             on Mel spectrograms. Achieves state-of-the-art accuracy on music genre 
-                            classification tasks with innovative feature extraction techniques.
+                            classification tasks.
                         </p>
                         <div class="project-links">
-                            <a href="https://github.com/miguelalcocker" class="publication-link" target="_blank">
-                                <span>GitHub Profile</span>
+                            <a href="#" class="publication-link">
+                                <span>GitHub</span>
+                            </a>
+                            <a href="#" class="publication-link">
+                                <span>Demo</span>
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-image" style="background: #1a1a2e;">
+                    <div class="project-image">
                         <span class="project-icon">🏎️</span>
                     </div>
                     <div class="project-content">
@@ -950,7 +918,7 @@
                         <p class="project-description">
                             Developed CNN-based object detection system for autonomous racing vehicle. 
                             Optimized for real-time performance on edge hardware, enabling safe navigation 
-                            at high speeds with sub-50ms inference times.
+                            at high speeds.
                         </p>
                         <div class="project-links">
                             <a href="#" class="publication-link">
@@ -973,11 +941,11 @@
                         <p class="project-description">
                             Extended implementation of BellNet architecture for undergraduate thesis. 
                             Includes transferability experiments and comprehensive architecture comparisons 
-                            for upcoming IEEE TSP submission.
+                            for IEEE TSP submission.
                         </p>
                         <div class="project-links">
-                            <a href="https://openreview.net/forum?id=z2xOnsjt7n" class="publication-link" target="_blank">
-                                <span>Paper</span>
+                            <a href="#" class="publication-link">
+                                <span>Research</span>
                             </a>
                         </div>
                     </div>
@@ -1114,21 +1082,21 @@
                     graph neural networks, reinforcement learning, or whatever exciting research you're working on!
                 </p>
                 <div class="contact-links">
-                    <a href="mailto:miguelalcocerperez@icloud.com" class="contact-link">
+                    <a href="mailto:your.email@example.com" class="contact-link">
                         <span>📧</span>
                         <span>Email</span>
                     </a>
-                    <a href="https://linkedin.com/in/miguel-alcocer-pérez-b5409b1b8" class="contact-link" target="_blank">
+                    <a href="https://linkedin.com/in/yourprofile" class="contact-link">
                         <span>💼</span>
                         <span>LinkedIn</span>
                     </a>
-                    <a href="https://github.com/miguelalcocker" class="contact-link" target="_blank">
+                    <a href="https://github.com/yourusername" class="contact-link">
                         <span>💻</span>
                         <span>GitHub</span>
                     </a>
-                    <a href="mailto:m.alcocer.2022@alumnos.urjc.es" class="contact-link">
-                        <span>🎓</span>
-                        <span>University Email</span>
+                    <a href="https://twitter.com/yourhandle" class="contact-link">
+                        <span>🐦</span>
+                        <span>Twitter</span>
                     </a>
                 </div>
             </div>
@@ -1138,7 +1106,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>© 2025 Miguel Alcocer. Built with passion for AI research.</p>
+            <p>© 2025 Miguel. Built with passion for AI research.</p>
         </div>
     </footer>
 
@@ -1203,20 +1171,32 @@
         // Initialize particles on load
         createParticles();
 
-        // Mobile menu toggle (simple implementation)
-        document.querySelector('.mobile-menu-btn')?.addEventListener('click', function() {
-            const navLinks = document.querySelector('.nav-links');
-            if (navLinks) {
-                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-                navLinks.style.position = 'absolute';
-                navLinks.style.top = '100%';
-                navLinks.style.left = '0';
-                navLinks.style.right = '0';
-                navLinks.style.background = 'rgba(10, 14, 39, 0.98)';
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.padding = '2rem';
-            }
-        });
+        // Typing effect for code window (optional enhancement)
+        function typeCode() {
+            const codeLines = document.querySelectorAll('.code-line');
+            codeLines.forEach((line, index) => {
+                line.style.opacity = '0';
+                line.style.transform = 'translateX(-10px)';
+                setTimeout(() => {
+                    line.style.transition = 'all 0.3s ease';
+                    line.style.opacity = '1';
+                    line.style.transform = 'translateX(0)';
+                }, index * 100);
+            });
+        }
+
+        // Run typing effect when code window is visible
+        const codeWindow = document.querySelector('.code-window');
+        const codeObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    typeCode();
+                    codeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        codeObserver.observe(codeWindow);
     </script>
 </body>
 </html>
